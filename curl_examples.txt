@@ -1,0 +1,27 @@
+Ganti URL sesuai nama folder proyek di htdocs.
+
+1. GET semua buku (wajib API key)
+curl -i http://localhost/Latihan_Web_Service_REST_API/api/buku.php -H "X-API-Key: abc123"
+
+2. GET buku id 1
+curl -i "http://localhost/Latihan_Web_Service_REST_API/api/buku.php?id=1" -H "X-API-Key: abc123"
+
+3. Login untuk mendapatkan token
+curl -i -X POST http://localhost/Latihan_Web_Service_REST_API/api/login.php -H "Content-Type: application/json" -d "{\"username\":\"admin\",\"password\":\"admin123\"}"
+
+Salin token dari hasil login, lalu ganti <TOKEN> pada perintah berikut.
+
+4. POST tambah buku (wajib Bearer token)
+curl -i -X POST http://localhost/Latihan_Web_Service_REST_API/api/buku.php -H "Content-Type: application/json" -H "Authorization: Bearer <TOKEN>" -d "{\"judul\":\"Pemrograman PHP\",\"penulis\":\"Dana\",\"tahun\":\"2024\"}"
+
+5. PUT ubah buku id 1
+curl -i -X PUT "http://localhost/Latihan_Web_Service_REST_API/api/buku.php?id=1" -H "Content-Type: application/json" -H "Authorization: Bearer <TOKEN>" -d "{\"judul\":\"Laskar Pelangi Revisi\",\"penulis\":\"Andrea Hirata\",\"tahun\":\"2005\"}"
+
+6. DELETE buku id 1
+curl -i -X DELETE "http://localhost/Latihan_Web_Service_REST_API/api/buku.php?id=1" -H "Authorization: Bearer <TOKEN>"
+
+7. Tes gagal: GET tanpa API key (hasil 401)
+curl -i http://localhost/Latihan_Web_Service_REST_API/api/buku.php
+
+8. Tes gagal: POST tahun bukan 4 digit (hasil 422)
+curl -i -X POST http://localhost/Latihan_Web_Service_REST_API/api/buku.php -H "Content-Type: application/json" -H "Authorization: Bearer <TOKEN>" -d "{\"judul\":\"Contoh\",\"penulis\":\"Penulis\",\"tahun\":\"20XX\"}"
